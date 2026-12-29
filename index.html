@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free Skill Academy 2027</title>
-<meta name="claude:search" content="A free skill academy styled as a dark record store: 60 skills, each a vinyl record with 12 weekly lessons and a final project. A large featured banner glows in the color of the selected record, cards lift and tilt on hover as the vinyl slides out, and visitors tick off weeks and make a Class of 2027 student ID. Dark interface with a warm amber accent, similar to a streaming or audiobook library.">
+<meta name="claude:search" content="A free skill academy styled as a dark record store: 60 skills, each a vinyl record with 12 weekly lessons and a final project. A large featured banner glows in the color of the selected record, cards lift and tilt on hover as the vinyl slides out, and visitors open a written lesson for each week, tick weeks off and make a Class of 2027 student ID. Dark interface with a warm amber accent, similar to a streaming or audiobook library.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -193,6 +193,39 @@ dialog[open]{animation:pop .28s cubic-bezier(.2,.8,.2,1)}
 .tr em{font:500 12.5px "JetBrains Mono",monospace;font-style:normal;color:#76767e;padding-top:3px;width:26px}
 .tr b{display:block;font-size:15px}.tr span{font-size:14px;color:var(--mute)}
 .tr.done b{color:var(--amber)}
+.tr{grid-template-columns:auto auto minmax(0,1fr) auto!important}
+.tr .go{align-self:center;font:600 12.5px Inter;color:var(--mute);white-space:nowrap;transition:color .2s,transform .2s}
+.tr:hover .go{color:var(--amber);transform:translateX(3px)}
+.tr label{display:contents}
+.bonus{grid-template-columns:auto minmax(0,1fr) auto!important}
+#tracks{display:flex;flex-direction:column;gap:14px}
+.lesson[hidden],#tracks[hidden]{display:none!important}
+@media(max-width:560px){.tr .go{font-size:0}.tr .go::after{content:"→";font-size:18px}.lesson h3{font-size:26px}.lnav .btn{flex:1}.lnav .sp{display:none}}
+.lesson{display:flex;flex-direction:column;gap:18px;padding-right:4px}
+.lback{align-self:flex-start;border:0;background:none;color:var(--mute);font:600 14px Inter;padding:6px 0;min-height:40px;cursor:pointer}
+.lback:hover{color:var(--amber)}
+.lkick{font:600 12.5px "JetBrains Mono",monospace;color:var(--amber)}
+.lesson h3{font-size:32px;margin-top:4px}
+.ltask{font-size:17px;color:#e6e6ea;margin:0;padding:14px 16px;border-radius:14px;background:var(--s2);box-shadow:inset 0 0 0 1px var(--line)}
+.lsec h5{margin:0 0 8px;font:800 13px Manrope;letter-spacing:.02em;color:var(--mute)}
+.lsec p{margin:0;color:#d6d6db;font-size:15.5px}
+.lsec ul{margin:0;padding-left:18px;display:grid;gap:6px;color:#d6d6db;font-size:15px}
+.lsteps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:st}
+.lsteps li{counter-increment:st;display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start;font-size:15px;color:#e6e6ea}
+.lsteps li::before{content:counter(st);display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:rgba(245,196,81,.12);color:var(--amber);font:800 13px Manrope}
+.ldone{padding:14px 16px;border-radius:14px;background:rgba(70,211,154,.08);box-shadow:inset 0 0 0 1px rgba(70,211,154,.3)}
+.ldone h5{color:var(--green)!important}
+.lmis{padding:14px 16px;border-radius:14px;background:rgba(255,138,92,.07);box-shadow:inset 0 0 0 1px rgba(255,138,92,.28)}
+.lmis h5{color:#ff9f7a!important}
+.ldeep{display:flex;flex-wrap:wrap;gap:8px}
+.ldeep a{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:10px;background:var(--s2);box-shadow:inset 0 0 0 1px var(--line);font-size:13.5px;font-weight:600;text-decoration:none;transition:transform .2s}
+.ldeep a:hover{transform:translateY(-1px);box-shadow:inset 0 0 0 1px #3a3a42}
+.ldeep a small{color:var(--mute);font-weight:500}
+.ltutor{border-radius:16px;padding:16px;background:linear-gradient(135deg,rgba(245,196,81,.14),rgba(245,196,81,.03));box-shadow:inset 0 0 0 1px rgba(245,196,81,.3);display:grid;gap:10px}
+.ltutor b{font:800 16px Manrope}.ltutor span{font-size:14px;color:#cfcfd4}
+.lnav{display:flex;gap:10px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);padding-top:16px}
+.lnav .sp{flex:1}
+.btn.ok{background:rgba(70,211,154,.12);color:var(--green);box-shadow:inset 0 0 0 1px rgba(70,211,154,.4)}
 .bonus{border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;cursor:pointer;background:linear-gradient(90deg,rgba(245,196,81,.12),rgba(245,196,81,.02));box-shadow:inset 0 0 0 1px rgba(245,196,81,.3)}
 .bonus input{width:21px;height:21px;accent-color:var(--amber)}
 .bonus b{display:block;color:var(--amber)}.bonus span{font-size:14px;color:#cfcfd4}
@@ -207,10 +240,14 @@ dialog[open]{animation:pop .28s cubic-bezier(.2,.8,.2,1)}
     <div class="ar">
       <button class="x" id="ax" aria-label="Close">×</button>
       <div class="prog"><span id="apct">0%</span><div class="bar"><i id="abar" style="width:0"></i></div><span id="acnt">0/13</span></div>
+      <div id="tracks">
+      <p style="margin:0;color:var(--mute);font-size:14px">Tap a week to open its lesson. Tick the box when you've done it.</p>
       <div class="side"><h4>Side A <span>WEEKS 1–6</span></h4><div id="sa"></div></div>
       <div class="side"><h4>Side B <span>WEEKS 7–12</span></h4><div id="sb"></div></div>
-      <label class="bonus" id="bonus"></label>
+      <div class="bonus" id="bonus"></div>
       <div class="arow"><button class="btn amber" id="acopy">Copy the 12-week plan</button><button class="btn" id="aid">Make my Student ID</button></div>
+      </div>
+      <div class="lesson" id="lesson" hidden></div>
     </div>
   </div>
 </dialog>
@@ -453,29 +490,75 @@ function openAlb(s){
   $('acover').innerHTML = rec(s,'div',false);
   $('avol').textContent = `Vol. ${String(s.id).padStart(2,'0')} · ${s.c}`;
   $('at').textContent = s.n; $('ap').textContent = s.p; $('atools').textContent = 'Tools: ' + s.tools;
-  drawTracks(); $('alb').showModal();
+  showTracks(); drawTracks(); $('alb').showModal();
 }
 function drawTracks(){
   const d = new Set(done(cur.id));
-  const row = (w,i) => `<label class="tr ${d.has(i)?'done':''}"><input type="checkbox" data-t="${i}" ${d.has(i)?'checked':''}><em>${i<6?'A':'B'}${(i%6)+1}</em><div><b>Week ${i+1} · ${esc(w.t)}</b><span>${esc(w.x)}</span></div></label>`;
+  const row = (w,i) => `<div class="tr ${d.has(i)?'done':''}" data-les="${i}" role="button" tabindex="0" aria-label="Open lesson week ${i+1}"><input type="checkbox" data-t="${i}" ${d.has(i)?'checked':''} aria-label="Mark week ${i+1} done"><em>${i<6?'A':'B'}${(i%6)+1}</em><div><b>Week ${i+1} · ${esc(w.t)}</b><span>${esc(w.x)}</span></div><span class="go">Lesson →</span></div>`;
   $('sa').innerHTML = cur.w.slice(0,6).map((w,i)=>row(w,i)).join('');
   $('sb').innerHTML = cur.w.slice(6).map((w,i)=>row(w,i+6)).join('');
-  $('bonus').innerHTML = `<input type="checkbox" data-t="12" ${d.has(12)?'checked':''}><div><b>Bonus track · Final project</b><span>${esc(cur.f)}</span></div>`;
+  $('bonus').innerHTML = `<input type="checkbox" data-t="12" ${d.has(12)?'checked':''} aria-label="Mark final project done"><div data-les="12" role="button" tabindex="0" style="cursor:pointer"><b>Bonus track · Final project</b><span>${esc(cur.f)}</span></div><span class="go" data-les="12" style="cursor:pointer">Brief →</span>`;
   const p = pct(cur.id); $('apct').textContent = p + '%'; $('abar').style.width = p + '%'; $('acnt').textContent = `${d.size}/13`;
 }
 $('alb').addEventListener('change', e => {
   const t = e.target.dataset.t; if(t===undefined) return;
-  const d = new Set(done(cur.id)); e.target.checked ? d.add(+t) : d.delete(+t);
+  setDone(+t, e.target.checked);
+});
+
+function showTracks(){ $('lesson').hidden = true; $('tracks').hidden = false; }
+const q = t => encodeURIComponent(t);
+function tutorPrompt(i){
+  if(i === 12) return `You are my mentor for "${cur.n}" (Free Skill Academy 2027). I finished 12 weeks of practice. My final project is: ${cur.f}. Help me plan it: break it into steps with a timeline, tell me what "great" looks like, list common pitfalls, and check in on my progress when I come back. Ask me 2 short questions about my level first.`;
+  const w = cur.w[i], L = w.L || {};
+  return `You are my patient, practical tutor for "${cur.n}" (Free Skill Academy 2027, Week ${i+1} of 12: ${w.t}).\n\nThis week's task: ${w.x}.\nKey ideas: ${(L.ideas||[]).join('; ')}.\nSteps: ${(L.steps||[]).map((x,k)=>(k+1)+') '+x).join(' ')}\nDone when: ${L.done||''}.\n\nTeach me this lesson step by step: explain each key idea simply with a real example, then walk me through the steps one at a time and wait for me after each. Warn me about common mistakes (${(L.mistakes||[]).join('; ')}). At the end, quiz me with 3 short questions and tell me what to practice next. First ask me 2 quick questions about my level and tools.`;
+}
+function openLesson(i){
+  const d = new Set(done(cur.id)), isF = i === 12, w = cur.w[i], L = (w && w.L) || {};
+  const tp = tutorPrompt(i);
+  const deep = (L.deeper||[]).map(t=>`<a href="https://www.google.com/search?q=${q(t)}" target="_blank" rel="noopener">${esc(t)} <small>Google ↗</small></a><a href="https://www.youtube.com/results?search_query=${q(t)}" target="_blank" rel="noopener">${esc(t)} <small>YouTube ↗</small></a>`).join('');
+  $('lesson').innerHTML = `
+    <button class="lback" data-back="1">← Back to tracklist</button>
+    <div><div class="lkick">${isF ? 'BONUS TRACK · FINAL PROJECT' : `WEEK ${i+1} OF 12 · SIDE ${i<6?'A':'B'}${(i%6)+1}`}</div><h3>${esc(isF ? 'Final project' : w.t)}</h3></div>
+    <p class="ltask"><b style="color:var(--amber)">${isF ? 'Your project: ' : 'Your task: '}</b>${esc(isF ? cur.f : w.x)}</p>
+    ${isF ? `<div class="lsec"><h5>HOW TO APPROACH IT</h5><ul><li>Pick your best work from the 12 weeks as a starting point</li><li>Write a one-paragraph plan with a deadline (2–3 weeks is plenty)</li><li>Share progress halfway and get one round of feedback</li><li>Finish, publish or present it, and post it with #FreeSkillAcademy</li></ul></div>` : `
+    <div class="lsec"><h5>WHY IT MATTERS</h5><p>${esc(L.why||'')}.</p></div>
+    <div class="lsec"><h5>KEY IDEAS</h5><ul>${(L.ideas||[]).map(x=>`<li>${esc(x.charAt(0).toUpperCase()+x.slice(1))}</li>`).join('')}</ul></div>
+    <div class="lsec"><h5>DO THIS</h5><ol class="lsteps">${(L.steps||[]).map(x=>`<li><span>${esc(x)}</span></li>`).join('')}</ol></div>
+    <div class="lsec ldone"><h5>DONE WHEN</h5><p>${esc(L.done||'')}.</p></div>
+    <div class="lsec lmis"><h5>COMMON MISTAKES</h5><ul>${(L.mistakes||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+    ${deep ? `<div class="lsec"><h5>GO DEEPER</h5><div class="ldeep">${deep}</div></div>` : ''}`}
+    <div class="ltutor"><b>Learn it with an AI tutor</b><span>Opens a new chat with this ${isF?'project':'lesson'} loaded. The tutor explains, walks you through each step and quizzes you at the end.</span>
+      <div class="arow"><a class="btn amber" href="https://chatgpt.com/?q=${q(tp)}" target="_blank" rel="noopener" data-tutor="1">Open in ChatGPT ↗</a><a class="btn" href="https://claude.ai/new?q=${q(tp)}" target="_blank" rel="noopener" data-tutor="1">Open in Claude ↗</a></div></div>
+    <div class="lnav">
+      ${i>0 ? `<button class="btn" data-les="${i-1}">← ${i===12?'Week 12':'Week '+i}</button>` : ''}
+      <span class="sp"></span>
+      <button class="btn ${d.has(i)?'ok':'amber'}" data-mark="${i}">${d.has(i)?'✓ Done':'Mark as done'}</button>
+      ${i<12 ? `<button class="btn" data-les="${i+1}">${i===11?'Final project':'Week '+(i+2)} →</button>` : ''}
+    </div>`;
+  $('tracks').hidden = true; $('lesson').hidden = false;
+  const ar = $('lesson').closest('.ar'); if(ar) ar.scrollTop = 0; if(innerWidth <= 860){ const sc = $('lesson').closest('dialog *:not(.ar)') ; $('lesson').scrollIntoView({block:'start'}); } else $('alb').scrollTop = 0;
+  $('lesson').querySelector('.lback').focus({preventScroll:true});
+}
+function setDone(i, on){
+  const d = new Set(done(cur.id)); on ? d.add(i) : d.delete(i);
   store.set('fsa-p-'+cur.id, [...d]); mine.add(cur.id); store.set('fsa-mine', [...mine]);
   drawTracks(); if(d.size===13) toast('Record complete. Post your final project!');
+}
+$('alb').addEventListener('click', e => {
+  if(e.target.matches('input[type=checkbox]')) return;
+  const l = e.target.closest('[data-les]'); if(l){ e.preventDefault(); openLesson(+l.dataset.les); return; }
+  if(e.target.closest('[data-back]')){ showTracks(); return; }
+  const m = e.target.closest('[data-mark]'); if(m){ const i = +m.dataset.mark, on = !new Set(done(cur.id)).has(i); setDone(i, on); openLesson(i); if(on) toast(i===12?'Final project done!':'Week '+(i+1)+' done. Nice!'); return; }
+  const tu = e.target.closest('[data-tutor]'); if(tu){ navigator.clipboard.writeText(tutorPrompt(+(document.querySelector('[data-mark]')?.dataset.mark||0))).catch(()=>{}); }
 });
+$('alb').addEventListener('keydown', e => { if((e.key==='Enter'||e.key===' ') && e.target.matches('[data-les]')){ e.preventDefault(); openLesson(+e.target.dataset.les); } });
 
 document.addEventListener('click', e => {
   const t = e.target.closest('button,a'); if(!t) return; const d = t.dataset;
   if(d.cat){ st.cat=d.cat; render(); }
   else if(d.open){ openAlb(byId(d.open)); }
   else if(d.h!==undefined){ hero(+d.h); heroAuto(); }
-  else if(t.id==='hstart'){ openAlb(FEAT[hi]); }
+  else if(t.id==='hstart'){ openAlb(FEAT[hi]); if(isOpen(FEAT[hi])) openLesson(0); }
   else if(t.id==='hsave'){ mine.add(FEAT[hi].id); store.set('fsa-mine',[...mine]); toast('Added to My records'); render(); }
   else if(t.id==='mybtn'){ st.cat='My records'; render(); document.querySelector('main').scrollIntoView({behavior:'smooth'}); }
   else if(t.id==='ax'){ $('alb').close(); render(); }
