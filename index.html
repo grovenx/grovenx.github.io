@@ -642,7 +642,7 @@ $('gfollow').addEventListener('click', () => { followed = true; setTimeout(()=>{
 $('gback').addEventListener('click', () => step(1));
 $('gopen').addEventListener('click', () => { if(!followed) return; unlocked=true; store.set('fsa-unlocked', true); $('gate').close(); render(); toast('Welcome to the Class of 2027!'); });
 
-fetch('skills.json').then(r=>r.json()).then(d=>{
+fetch('skills.json?v=lessons1').then(r=>r.json()).then(d=>{
   S = d;
   CATS.forEach(c => { const f = S.find(s=>s.c===c); if(f) FREE.add(f.id); });
   FEAT = ['Vibe Coding','AI Video Production','Startup Founding','UGC Creation'].map(n=>S.find(s=>s.n===n)).filter(Boolean);
