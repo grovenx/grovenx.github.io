@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Skill Academy 2027</title>
+<meta name="claude:search" content="A free skill academy styled as a dark record store: 60 skills, each a vinyl record with 12 weekly lessons and a final project. A large featured banner glows in the color of the selected record, cards lift and tilt on hover as the vinyl slides out, and visitors tick off weeks and make a Class of 2027 student ID. Dark interface with a warm amber accent, similar to a streaming or audiobook library.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c0c0e;--s1:#141417;--s2:#1b1b1f;--line:#27272d;--ink:#f3f2ee;--mute:#9b9ba3;--amber:#f5c451;--amber2:#e9ad2b;--green:#46d39a;--c:#6e2a22}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Manrope,Inter,sans-serif;font-weight:800;line-height:1.05;margin:0;letter-spacing:-.025em}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 24px}
+.btn{border:0;border-radius:14px;padding:0 20px;height:46px;font-weight:700;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;white-space:nowrap;background:var(--s2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px #3a3a42}
+.btn.amber{background:linear-gradient(180deg,var(--amber),var(--amber2));color:#1a1408;box-shadow:0 10px 30px -10px rgba(245,196,81,.6)}
+.btn.amber:hover{box-shadow:0 14px 36px -10px rgba(245,196,81,.8)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.topbar{position:sticky;top:0;z-index:20;background:rgba(12,12,14,.97);border-bottom:1px solid var(--line)}
+.tb{display:flex;align-items:center;gap:18px;height:68px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font:800 20px Manrope,sans-serif;letter-spacing:-.02em;flex:none}
+.logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(180deg,var(--amber),var(--amber2));display:grid;place-items:center}
+.logo i{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle,var(--amber) 0 18%,#1a1408 20% 100%)}
+.search{flex:1;max-width:620px;margin:0 auto;display:flex;align-items:center;gap:10px;background:var(--s1);border:1px solid var(--line);border-radius:999px;padding:0 18px;height:46px;transition:border-color .2s}
+.search:focus-within{border-color:#4a4a52}
+.search input{border:0;outline:0;background:none;flex:1;font-size:16px;height:100%}
+.search input::placeholder{color:#76767e}
+.tbr{display:flex;gap:10px;flex:none}
+.pill{border:0;border-radius:999px;height:42px;padding:0 16px;font-weight:700;font-size:14px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:transform .2s}
+.pill:hover{transform:translateY(-1px)}
+.pill.gold{color:var(--amber);box-shadow:inset 0 0 0 1px rgba(245,196,81,.5);background:rgba(245,196,81,.06)}
+@media(max-width:860px){.tbr .pill:not(.gold){display:none}.brand span{display:none}}
+</style>
+<header class="topbar">
+  <div class="wrap tb">
+    <a class="brand" href="#"><span class="logo"><i></i></span><span>Free Skill Academy</span></a>
+    <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a8a92" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search 60 skills, 720 lessons…" aria-label="Search skills"></label>
+    <div class="tbr"><button class="pill" id="mybtn">My records (<span id="mycount">0</span>)</button><button class="pill" id="idbtn">Student ID</button><a class="pill gold" id="by" href="https://x.com/grovenx">Follow @grovenx</a></div>
+  </div>
+</header>
+
+<style>
+.hero{padding:22px 0 10px}
+.hcard{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);background:var(--s1);min-height:470px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr) auto;align-items:center;gap:30px;padding:48px 44px}
+.hglow{position:absolute;inset:-20%;background:radial-gradient(40% 55% at 72% 45%,var(--c),transparent 70%),radial-gradient(35% 40% at 20% 90%,color-mix(in srgb,var(--c) 45%,transparent),transparent 70%);opacity:.7;transition:background .8s;pointer-events:none}
+.hcard>*:not(.hglow){position:relative}
+.hmeta{display:flex;align-items:center;gap:12px;color:#cfcfd4;font-size:15px;flex-wrap:wrap}
+.tag{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;background:rgba(245,196,81,.1);color:var(--amber);font:600 13px "JetBrains Mono",monospace;box-shadow:inset 0 0 0 1px rgba(245,196,81,.35)}
+.hcard h1{font-size:clamp(44px,6vw,80px);margin:18px 0 14px}
+.hdesc{max-width:36em;color:#d4d4d8;font-size:17px;margin:0 0 26px}
+.hbtns{display:flex;gap:12px;flex-wrap:wrap}
+.hbtns .btn{height:54px;padding:0 26px;font-size:16px;border-radius:16px}
+.works{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:26px}
+.works small{font:600 12px "JetBrains Mono",monospace;color:#8a8a92;margin-right:4px}
+.chip{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 13px;border-radius:10px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line);font-weight:600;font-size:14px}
+.chip i{width:8px;height:8px;border-radius:50%}
+.chip.free{color:var(--green);background:rgba(70,211,154,.08);box-shadow:inset 0 0 0 1px rgba(70,211,154,.35);font-family:"JetBrains Mono",monospace;font-size:13px}
+.hrec{justify-self:end;width:min(320px,100%);transform:rotate(-2deg);transition:transform .5s}
+.hrec:hover{transform:rotate(0) scale(1.02)}
+.hrec .rec .vin{transform:translateX(30%)}
+.hrec .rec .vin i{animation:spin 7s linear infinite;will-change:transform}
+.thumbs{display:grid;gap:12px}
+.thumbs button{width:72px;padding:0;border:0;border-radius:8px;overflow:hidden;background:none;opacity:.55;transition:opacity .25s,transform .25s,box-shadow .25s}
+.thumbs button:hover{opacity:.9;transform:translateX(-3px)}
+.thumbs button[aria-current=true]{opacity:1;box-shadow:0 0 0 2px var(--amber)}
+.thumbs svg{display:block;width:100%;height:auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hcard.off .vin i{animation-play-state:paused}
+@media(max-width:1000px){.hcard{grid-template-columns:1fr;padding:30px 24px}.hrec{justify-self:start;width:240px}.thumbs{grid-auto-flow:column;justify-content:start}}
+</style>
+<section class="hero"><div class="wrap">
+  <div class="hcard" id="hcard">
+    <div class="hglow"></div>
+    <div>
+      <div class="hmeta"><span class="tag" id="htag">Vol. 01</span><span id="hsub">Tech &amp; AI · 12 weeks · 1 final project</span></div>
+      <h1 id="ht">Vibe Coding</h1>
+      <p class="hdesc" id="hd">Build real apps by talking to AI.</p>
+      <div class="hbtns"><button class="btn amber" id="hstart">▶ Start Week 1</button><button class="btn" id="hsave">+ My records</button></div>
+      <div class="works" id="hworks"></div>
+    </div>
+    <div class="hrec" id="hrec"></div>
+    <div class="thumbs" id="thumbs"></div>
+  </div>
+</div></section>
+
+<style>
+.spon{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:18px 0 6px}
+.slot{display:flex;align-items:center;gap:14px;border-radius:16px;padding:14px 16px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;transition:transform .2s,box-shadow .2s}
+.slot:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px #3a3a42}
+.slot b{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:rgba(245,196,81,.1);color:var(--amber);font:800 15px Manrope}
+.slot span{flex:1;font-size:13.5px;color:var(--mute)}.slot strong{display:block;color:var(--ink);font-size:15px}
+.slot em{font-style:normal;color:var(--amber);font-weight:700;font-size:13px;white-space:nowrap}
+@media(max-width:760px){.spon{grid-template-columns:1fr}}
+</style>
+<div class="wrap"><div class="spon">
+  <a class="slot" id="sp1" href="https://x.com/grovenx"><b>I</b><span><strong>Your brand here · Main shelf</strong>Featured above all 60 records</span><em>DM @grovenx ↗</em></a>
+  <a class="slot" id="sp2" href="https://x.com/grovenx"><b>II</b><span><strong>Sponsor a record</strong>Put your tool or course inside one skill</span><em>DM @grovenx ↗</em></a>
+</div></div>
+
+<style>
+main{padding:34px 0 80px}
+.sh h2{font-size:clamp(32px,4vw,44px)}.sh h2 b{color:var(--amber);font-weight:800}
+.sh p{margin:8px 0 0;color:var(--mute)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 26px;align-items:center}
+.filters button{border:0;height:44px;padding:0 18px;border-radius:999px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line);font-weight:700;font-size:15px;transition:transform .2s,background .2s}
+.filters button:hover{transform:translateY(-1px)}
+.filters button small{opacity:.5;font-weight:600;margin-left:6px}
+.filters button[aria-pressed=true]{background:var(--ink);color:#111;box-shadow:none}
+.filters .open{color:var(--amber);box-shadow:inset 0 0 0 1px rgba(245,196,81,.55)}
+.filters .open[aria-pressed=true]{background:var(--amber);color:#1a1408}
+.filters select{margin-left:auto;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--s1);padding:0 16px;font-weight:700;font-size:14px}
+.ubar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-radius:18px;padding:16px 20px;margin-bottom:26px;background:linear-gradient(90deg,rgba(245,196,81,.12),rgba(245,196,81,.03));box-shadow:inset 0 0 0 1px rgba(245,196,81,.3)}
+.ubar b{font:800 22px Manrope}.ubar p{margin:0;color:#c9c9cf;font-size:14px;flex:1;min-width:200px}
+.ubar[hidden]{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:34px 22px}
+.card{perspective:900px;content-visibility:auto;contain-intrinsic-size:auto 330px}
+.card .tilt{position:relative;transition:transform .35s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d;border-radius:12px}
+.card:hover .tilt{transform:translateY(-8px) scale(1.03) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.card .tilt::after{content:"";position:absolute;inset:-2px;border-radius:14px;box-shadow:0 0 0 2px var(--amber);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover .tilt::after{opacity:1}
+.card h3{font-size:19px;margin-top:14px;transition:color .2s}
+.card:hover h3{color:var(--amber)}
+.card p{margin:4px 0 0;font-size:13.5px;color:var(--mute)}
+.bar{height:4px;border-radius:9px;background:var(--s2);overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:var(--amber)}
+.empty{padding:60px 0;text-align:center;color:var(--mute)}
+</style>
+
+<style>
+.rec{position:relative;display:block;border:0;padding:0;background:none;width:100%;text-align:left;cursor:pointer}
+.rec .vin{position:absolute;inset:3%;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.rec .vin i{display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle,#0c0c0e 0 2.5%,var(--lab) 3% 30%,#050505 31% 33%,transparent 33.5%),repeating-radial-gradient(circle,#1a1a1c 0 2px,#0a0a0b 2px 4px);box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.card .rec .vin{opacity:0;transition:transform .55s cubic-bezier(.2,.7,.2,1),opacity .2s}
+.card .rec .vin i{background:radial-gradient(circle,#0c0c0e 0 2.5%,var(--lab) 3% 30%,#050505 31% 33%,#151517 34% 100%)}
+.card:hover .rec .vin{opacity:1;transform:translateX(26%) rotate(40deg)}
+.rec svg{position:relative;display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 10px 22px -12px rgba(0,0,0,.8);transition:box-shadow .35s}
+.card:hover .rec svg{box-shadow:0 26px 60px -12px color-mix(in srgb,var(--lab) 70%,transparent)}
+.badge{position:absolute;right:10px;top:10px;z-index:2;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:7px;font:700 11.5px "JetBrains Mono",monospace;background:rgba(12,12,14,.88);color:#e9e9ec;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.badge.open{background:var(--amber);color:#1a1408;box-shadow:none}
+</style>
+<main class="wrap">
+  <div class="sh"><h2><b id="n1">60</b> skills · <b id="n2">720</b> weekly lessons</h2><p>Every record is a 12-week plan with one real task a week and a final project. Tick weeks off and your progress stays in this browser.</p></div>
+  <div class="filters" id="cats"></div>
+  <div class="ubar" id="ubar" hidden><b id="ucount">7 of 60 records open</b><p>Unlock the whole shelf for free: share the post link and follow @grovenx on X.</p><button class="btn amber" id="unl">Unlock all free</button></div>
+  <div class="grid" id="grid"><p class="empty">Loading the shelf…</p></div>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:56px 0 36px;background:linear-gradient(180deg,var(--s1),var(--bg))}
+.fin{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.fin h2{font-size:clamp(34px,4.6vw,56px)}.fin h2 b{color:var(--amber)}
+.fin p{color:var(--mute);max-width:36em;margin:10px 0 0}
+.fine{margin-top:34px;font-size:13px;color:#6f6f77}
+</style>
+<footer><div class="wrap">
+  <div class="fin"><div><h2>Your 2027 starts with<br><b>one record.</b></h2><p>Pick one skill, do one task a week, finish the final project. In 90 days you have proof you can do it.</p></div><a class="btn amber" id="by2" href="https://x.com/grovenx">Follow @grovenx on X</a></div>
+  <p class="fine">Free Skill Academy is an independent learning project by @grovenx. No accredited degrees, certificates or job guarantees. Progress and your student ID stay in this browser. For fitness and money topics, get professional advice where it matters.</p>
+</div></footer>
+
+<style>
+dialog{border:0;padding:0;border-radius:26px;background:var(--s1);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 40px 100px rgba(0,0,0,.7);max-height:calc(100% - 24px)}
+dialog::backdrop{background:rgba(5,5,7,.75);backdrop-filter:blur(6px)}
+dialog[open]{animation:pop .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}}
+#alb{width:min(1080px,calc(100% - 24px))}
+.ag{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.al{position:relative;overflow:hidden;padding:32px 28px 28px;display:flex;flex-direction:column;gap:14px;background:var(--s2)}
+.al .glow{position:absolute;inset:-30%;background:radial-gradient(45% 40% at 50% 30%,var(--lab),transparent 70%);opacity:.5}
+.al>*:not(.glow){position:relative}
+.al .rec{width:84%}.al .rec .vin{transform:translateX(18%)}.al .rec .vin i{animation:spin 6s linear infinite;will-change:transform}
+.al h3{font-size:40px}
+.al p{margin:0;color:#d0d0d5}
+.al small{color:var(--mute);font-size:13px}
+.ar{padding:26px 26px 24px;position:relative;display:flex;flex-direction:column;gap:14px}
+.x{position:absolute;right:12px;top:12px;width:44px;height:44px;border:0;border-radius:50%;background:var(--s2);font-size:20px;box-shadow:inset 0 0 0 1px var(--line)}
+.prog{display:flex;align-items:center;gap:12px;font-weight:700;font-size:14px;padding-right:52px}
+.prog .bar{flex:1;height:6px;margin:0}
+.side h4{font-size:22px;margin:4px 0 6px;display:flex;gap:10px;align-items:center}
+.side h4 span{color:var(--amber);font:600 12px "JetBrains Mono",monospace;padding:4px 9px;border-radius:7px;background:rgba(245,196,81,.1)}
+.tr{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:12px;align-items:start;padding:10px 8px;border-radius:12px;cursor:pointer;transition:background .2s}
+.tr:hover{background:rgba(255,255,255,.03)}
+.tr input{width:21px;height:21px;margin:2px 0 0;accent-color:var(--amber)}
+.tr em{font:500 12.5px "JetBrains Mono",monospace;font-style:normal;color:#76767e;padding-top:3px;width:26px}
+.tr b{display:block;font-size:15px}.tr span{font-size:14px;color:var(--mute)}
+.tr.done b{color:var(--amber)}
+.bonus{border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;cursor:pointer;background:linear-gradient(90deg,rgba(245,196,81,.12),rgba(245,196,81,.02));box-shadow:inset 0 0 0 1px rgba(245,196,81,.3)}
+.bonus input{width:21px;height:21px;accent-color:var(--amber)}
+.bonus b{display:block;color:var(--amber)}.bonus span{font-size:14px;color:#cfcfd4}
+.arow{display:flex;gap:10px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:#111;padding:12px 18px;border-radius:12px;font-weight:700;font-size:14px;z-index:40;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.toast.on{transform:translate(-50%,0)}
+@media(max-width:780px){.ag{grid-template-columns:1fr}.al .rec{width:60%}}
+</style>
+<dialog id="alb" aria-labelledby="at">
+  <div class="ag">
+    <div class="al" id="al"><div class="glow"></div><div id="acover"></div><div><small id="avol"></small><h3 id="at"></h3></div><p id="ap"></p><small id="atools"></small></div>
+    <div class="ar">
+      <button class="x" id="ax" aria-label="Close">×</button>
+      <div class="prog"><span id="apct">0%</span><div class="bar"><i id="abar" style="width:0"></i></div><span id="acnt">0/13</span></div>
+      <div class="side"><h4>Side A <span>WEEKS 1–6</span></h4><div id="sa"></div></div>
+      <div class="side"><h4>Side B <span>WEEKS 7–12</span></h4><div id="sb"></div></div>
+      <label class="bonus" id="bonus"></label>
+      <div class="arow"><button class="btn amber" id="acopy">Copy the 12-week plan</button><button class="btn" id="aid">Make my Student ID</button></div>
+    </div>
+  </div>
+</dialog>
+
+<style>
+#idd{width:min(920px,calc(100% - 24px))}
+.idg{padding:28px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px;position:relative}
+.idg h3{font-size:36px}
+.idg p{margin:6px 0 0;color:var(--mute);font-size:14px}
+.idf{display:grid;gap:12px;align-content:start}
+.idf label{display:grid;gap:6px;font-weight:600;font-size:13px;color:#cfcfd4}
+.idf input,.idf select{height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 14px;font-size:16px}
+#cv{width:100%;height:auto;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+@media(max-width:760px){.idg{grid-template-columns:1fr}}
+</style>
+<dialog id="idd" aria-labelledby="idt">
+  <div class="idg">
+    <button class="x" id="idx" aria-label="Close">×</button>
+    <div class="idf">
+      <div><h3 id="idt">Student ID</h3><p>Your Class of 2027 card. Download it and post your first week.</p></div>
+      <label>Your name<input id="idname" maxlength="28" placeholder="Type your name" autocomplete="off"></label>
+      <label>Major<select id="idmajor"></select></label>
+      <div class="arow"><button class="btn amber" id="iddl">Download PNG</button><button class="btn" id="idcp">Copy image</button></div>
+      <p id="idnote"></p>
+    </div>
+    <canvas id="cv" width="1200" height="740" aria-label="Student ID preview"></canvas>
+  </div>
+</dialog>
+
+<style>
+#gate{width:min(880px,calc(100% - 24px))}
+.gw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.gl{position:relative;overflow:hidden;padding:34px 30px;display:flex;flex-direction:column;gap:12px;background:var(--s2)}
+.gl::before{content:"";position:absolute;inset:-30%;background:radial-gradient(40% 40% at 30% 30%,rgba(245,196,81,.3),transparent 70%)}
+.gl>*{position:relative}
+.gl h3{font-size:clamp(36px,4.4vw,50px)}
+.gl .price{font:700 18px Manrope}.gl .price s{color:#8a8a92;margin-right:6px}.gl .price b{color:var(--green)}
+.gl p{margin:0;color:#cfcfd4}
+.gl ol{margin:0;padding-left:20px;display:grid;gap:6px;font-weight:700}
+.gr{padding:34px 30px;display:flex;flex-direction:column;gap:10px;position:relative}
+.gr small{color:var(--amber);font:600 12px "JetBrains Mono",monospace}
+.gr h4{font-size:30px}
+.gr p{margin:0;color:var(--mute);font-size:14px}
+.gr .btn[disabled]{opacity:.35;cursor:not-allowed;transform:none}
+.gin{display:flex;gap:8px}
+.gin input{flex:1;height:46px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:0 14px;font-size:16px}
+.gerr{color:#ff8a7a!important;font-weight:600;min-height:1.4em}
+.gstack{display:grid;gap:10px;margin-top:10px}
+@media(max-width:700px){.gw{grid-template-columns:1fr}}
+</style>
+<dialog id="gate" aria-labelledby="gt">
+  <div class="gw">
+    <div class="gl"><h3 id="gt">Admission</h3><p class="price"><s>Paid courses</s> → <b>$0 forever</b></p><p>All <span id="gall">60</span> records, 720 lessons and your Class of 2027 student ID. Two quick steps:</p><ol><li>Copy the link to the post</li><li>Follow @grovenx on X</li></ol></div>
+    <div class="gr">
+      <button class="x" id="gx" aria-label="Close">×</button>
+      <div id="g1">
+        <small>STEP 1 OF 2</small><h4>Copy the post link</h4>
+        <p>Open the post, tap Share, then Copy link. Come back and paste it here.</p>
+        <div class="gstack">
+          <a class="btn" id="gpost" href="https://x.com/grovenx" target="_blank" rel="noopener">Open the post on X ↗</a>
+          <div class="gin"><input id="glink" type="url" inputmode="url" placeholder="Post link" aria-label="Post link"><button class="btn" id="gpaste">Paste</button></div>
+          <p class="gerr" id="gerr" role="alert"></p>
+          <button class="btn amber" id="gnext">Continue</button>
+        </div>
+      </div>
+      <div id="g2" hidden>
+        <small>STEP 2 OF 2</small><h4>Follow @grovenx on X</h4>
+        <p>Tap Follow on the profile, then come back and unlock the shelf.</p>
+        <div class="gstack">
+          <a class="btn" id="gfollow" href="https://x.com/intent/follow?screen_name=grovenx" target="_blank" rel="noopener">Follow @grovenx ↗</a>
+          <button class="btn amber" id="gopen" disabled>Unlock all records</button>
+          <button class="btn" id="gback">Back</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const HANDLE = 'grovenx';
+// Paste the link to your X post here after posting, e.g. 'https://x.com/grovenx/status/123...'
+const POST_URL = '';
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const CATS = ['Creative','Tech & AI','Business','Communication','Life'];
+const PAL = ['#1f4e4a','#6e2a22','#1e2f4f','#9a4a22','#4a2d48','#806020','#454d2c','#2f3a46','#73374a','#26402f','#2c2f5e','#5a3a26'];
+const DOT = ['#f5c451','#46d39a','#6aa8ff','#ff8a5c','#c79bff','#ff6f91'];
+let S = [], FREE = new Set(), unlocked = store.get('fsa-unlocked', false), mine = new Set(store.get('fsa-mine', [])), st = {cat:'All', q:'', sort:'featured'};
+const isOpen = s => unlocked || FREE.has(s.id);
+const byId = id => S.find(s => s.id === +id);
+const done = id => store.get('fsa-p-'+id, []);
+const pct = id => Math.round(done(id).length / 13 * 100);
+const col = s => PAL[(s.id * 5) % PAL.length];
+
+let tt; function toast(t){ const e=$('toast'); e.textContent=t; e.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>e.classList.remove('on'),2000); }
+
+// Engraving-style line art, 120x120. H = hatch fill, P = paper fill.
+const ICON = (H, P) => {
+  const gear = (cx, cy, r, n) => { let d = ''; for (let i = 0; i < n * 2; i++) { const a = i * Math.PI / n, rr = i % 2 ? r : r + 9; const a2 = a + Math.PI / n * .55; d += (i ? 'L' : 'M') + (cx + rr * Math.cos(a)).toFixed(1) + ' ' + (cy + rr * Math.sin(a)).toFixed(1) + 'L' + (cx + rr * Math.cos(a2)).toFixed(1) + ' ' + (cy + rr * Math.sin(a2)).toFixed(1); } return d + 'Z'; };
+  return {
+    camera: `<path d="M40 40l7-11h26l7 11"/><rect x="16" y="40" width="88" height="54" rx="8" fill="${H}"/><circle cx="60" cy="67" r="21" fill="${P}"/><circle cx="60" cy="67" r="14" fill="${H}"/><circle cx="60" cy="67" r="6" fill="${P}"/><rect x="84" y="47" width="12" height="7" rx="2" fill="${P}"/>`,
+    clapper: `<path d="M20 50L19 32 98 24 100 42Z" fill="${H}"/><path d="M33 31l-5 17M51 29l-5 17M69 27l-5 17M87 25l-5 17" stroke-width="5"/><rect x="20" y="50" width="80" height="48" rx="4" fill="${P}"/><path d="M30 64h44M30 75h30M30 86h38"/>`,
+    nib: `<path d="M60 14L86 52 71 96H49L34 52Z" fill="${H}"/><path d="M60 62v34"/><circle cx="60" cy="56" r="6" fill="${P}"/><path d="M48 96h24v10H48z" fill="${P}"/>`,
+    headphones: `<path d="M26 72V60a34 34 0 0 1 68 0v12"/><rect x="16" y="66" width="20" height="34" rx="7" fill="${H}"/><rect x="84" y="66" width="20" height="34" rx="7" fill="${H}"/>`,
+    pencil: `<path d="M28 98l6-22 50-50 16 16-50 50z" fill="${H}"/><path d="M28 98l6-22 16 16z" fill="${P}"/><path d="M28 98l3-10 7 7z" fill="currentColor"/><path d="M74 36l16 16"/>`,
+    cube: `<path d="M60 16l38 21v44L60 102 22 81V37z" fill="${P}"/><path d="M60 58l38-21v44L60 102z" fill="${H}"/><path d="M22 37l38 21 38-21M60 58v44"/>`,
+    phone: `<rect x="36" y="14" width="48" height="92" rx="9" fill="${P}"/><rect x="43" y="26" width="34" height="24" rx="3" fill="${H}"/><path d="M43 58h34M43 67h24M43 76h28"/><circle cx="60" cy="96" r="3"/>`,
+    swirl: `<path d="M60 60m-5 0a5 5 0 1 1 10 0a12 12 0 1 1-24 0a19 19 0 1 1 38 0a26 26 0 1 1-52 0a33 33 0 1 1 66 0"/><circle cx="93" cy="60" r="5" fill="${H}"/>`,
+    guitar: `<path d="M66 60L96 24" stroke-width="7"/><path d="M92 18l10-4 4 10-8 6z" fill="${H}"/><circle cx="46" cy="84" r="22" fill="${H}"/><circle cx="62" cy="68" r="15" fill="${H}"/><circle cx="52" cy="78" r="7" fill="${P}"/><path d="M36 92l10-8"/>`,
+    gear: `<path d="${gear(60, 60, 30, 9)}" fill="${H}"/><circle cx="60" cy="60" r="14" fill="${P}"/><circle cx="60" cy="60" r="5"/>`,
+    bubble: `<path d="M22 24h76a7 7 0 0 1 7 7v42a7 7 0 0 1-7 7H56L38 96V80H22a7 7 0 0 1-7-7V31a7 7 0 0 1 7-7z" fill="${P}"/><path d="M60 34l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="${H}"/>`,
+    code: `<rect x="14" y="20" width="92" height="62" rx="6" fill="${H}"/><rect x="22" y="28" width="76" height="46" rx="3" fill="${P}"/><path d="M48 40l-11 11 11 11M72 40l11 11-11 11M64 36l-8 30"/><path d="M50 96h20M60 82v14"/>`,
+    browser: `<rect x="10" y="20" width="100" height="80" rx="6" fill="${P}"/><path d="M10 36h100" /><rect x="10" y="20" width="100" height="16" rx="6" fill="${H}"/><circle cx="20" cy="28" r="2.5" fill="${P}"/><circle cx="28" cy="28" r="2.5" fill="${P}"/><rect x="20" y="46" width="48" height="10" rx="2" fill="${H}"/><path d="M20 66h80M20 76h64M20 86h72"/><rect x="76" y="44" width="24" height="16" rx="2"/>`,
+    chart: `<path d="M18 102h86M18 102V18"/><rect x="28" y="70" width="14" height="32" fill="${H}"/><rect x="50" y="54" width="14" height="48" fill="${H}"/><rect x="72" y="36" width="14" height="66" fill="${H}"/><path d="M26 60l22-18 20 10 28-28"/><path d="M90 22h8v8"/>`,
+    db: `<path d="M28 28v64a32 10 0 0 0 64 0V28" fill="${H}"/><ellipse cx="60" cy="28" rx="32" ry="10" fill="${P}"/><path d="M28 51a32 10 0 0 0 64 0M28 72a32 10 0 0 0 64 0"/>`,
+    blocks: `<rect x="20" y="62" width="38" height="38" rx="4" fill="${H}"/><rect x="62" y="62" width="38" height="38" rx="4" fill="${P}"/><rect x="41" y="20" width="38" height="38" rx="4" fill="${P}"/><path d="M52 39h16M60 31v16"/>`,
+    shield: `<path d="M60 12l38 13v32c0 24-17 40-38 51-21-11-38-27-38-51V25z" fill="${P}"/><path d="M60 12v96c-21-11-38-27-38-51V25z" fill="${H}"/><rect x="50" y="54" width="20" height="18" rx="3" fill="${P}"/><path d="M53 54v-6a7 7 0 0 1 14 0v6"/>`,
+    robot: `<path d="M60 16v12"/><circle cx="60" cy="13" r="4" fill="${H}"/><rect x="24" y="28" width="72" height="56" rx="12" fill="${P}"/><circle cx="45" cy="52" r="8" fill="${H}"/><circle cx="75" cy="52" r="8" fill="${H}"/><path d="M44 70h32M52 66v8M60 66v8M68 66v8"/><path d="M40 84v16h40V84" fill="${H}"/>`,
+    target: `<circle cx="56" cy="64" r="40" fill="${H}"/><circle cx="56" cy="64" r="28" fill="${P}"/><circle cx="56" cy="64" r="16" fill="${H}"/><circle cx="56" cy="64" r="6" fill="${P}"/><path d="M56 64l42-42M88 18l10 4 4 10"/>`,
+    coins: `<ellipse cx="60" cy="92" rx="34" ry="10" fill="${H}"/><path d="M26 76v16M94 76v16"/><ellipse cx="60" cy="76" rx="34" ry="10" fill="${P}"/><path d="M26 60v16M94 60v16"/><ellipse cx="60" cy="60" rx="34" ry="10" fill="${H}"/><path d="M26 44v16M94 44v16"/><ellipse cx="60" cy="44" rx="34" ry="10" fill="${P}"/><path d="M52 44h16"/>`,
+    bag: `<path d="M44 42v-8a16 16 0 0 1 32 0v8"/><path d="M24 42h72l-6 62H30z" fill="${H}"/><circle cx="44" cy="54" r="3" fill="${P}"/><circle cx="76" cy="54" r="3" fill="${P}"/>`,
+    megaphone: `<path d="M22 50v22h14l44 24V26L36 50z" fill="${H}"/><path d="M36 50v22M30 72l6 24h10l-6-24"/><path d="M88 46q9 15 0 30M96 38q14 23 0 46"/>`,
+    plane: `<path d="M14 58L106 18 82 102 58 76z" fill="${P}"/><path d="M58 76L106 18 50 98z" fill="${H}"/><path d="M14 58l44 18"/>`,
+    scale: `<path d="M60 18v80M38 104h44M24 34h72"/><circle cx="60" cy="18" r="4" fill="${H}"/><path d="M24 34L10 66h28zM96 34L82 66h28z"/><path d="M10 66a14 8 0 0 0 28 0z" fill="${H}"/><path d="M82 66a14 8 0 0 0 28 0z" fill="${H}"/>`,
+    magnifier: `<path d="M72 74l28 28" stroke-width="9"/><circle cx="50" cy="52" r="32" fill="${H}"/><circle cx="50" cy="52" r="22" fill="${P}"/><path d="M38 44a14 14 0 0 1 12-8"/>`,
+    mic: `<rect x="44" y="14" width="32" height="56" rx="16" fill="${H}"/><path d="M44 36h32M44 48h32"/><path d="M32 58a28 28 0 0 0 56 0M60 86v16M44 104h32"/>`,
+    book: `<path d="M60 30c-12-8-30-10-44-6v68c14-4 32-2 44 6z" fill="${P}"/><path d="M60 30c12-8 30-10 44-6v68c-14-4-32-2-44 6z" fill="${H}"/><path d="M60 30v68M24 40c10-2 20-1 28 3M24 52c10-2 20-1 28 3M24 64c10-2 20-1 28 3"/>`,
+    feather: `<path d="M98 16C58 20 34 48 28 92c26-6 48-24 60-50" fill="${H}"/><path d="M98 16L22 104"/><path d="M50 64h18M42 76h16"/>`,
+    nodes: `<path d="M60 60L26 30M60 60L96 32M60 60L28 94M60 60L94 92M26 30L96 32"/><circle cx="60" cy="60" r="12" fill="${H}"/><circle cx="26" cy="30" r="9" fill="${P}"/><circle cx="96" cy="32" r="9" fill="${H}"/><circle cx="28" cy="94" r="9" fill="${H}"/><circle cx="94" cy="92" r="9" fill="${P}"/>`,
+    compass: `<circle cx="60" cy="60" r="44" fill="${P}"/><circle cx="60" cy="60" r="36"/><path d="M60 22L70 60H50z" fill="${H}"/><path d="M60 98L50 60h20z" fill="${P}"/><circle cx="60" cy="60" r="4" fill="${H}"/><path d="M60 12v6M60 102v6M12 60h6M102 60h6"/>`,
+    play: `<rect x="14" y="26" width="92" height="64" rx="12" fill="${H}"/><path d="M50 44l26 14-26 14z" fill="${P}"/><path d="M40 102h40"/>`,
+    dumbbell: `<path d="M34 60h52" stroke-width="6"/><rect x="18" y="38" width="12" height="44" rx="3" fill="${H}"/><rect x="90" y="38" width="12" height="44" rx="3" fill="${H}"/><rect x="8" y="46" width="10" height="28" rx="3" fill="${P}"/><rect x="102" y="46" width="10" height="28" rx="3" fill="${P}"/>`,
+    pan: `<circle cx="50" cy="64" r="34" fill="${H}"/><circle cx="50" cy="64" r="26" fill="${P}"/><path d="M84 64h28" stroke-width="8"/><path d="M40 60c0-10 18-12 22-2 4 10-6 16-12 14-6 0-10-4-10-12z" fill="${P}"/><circle cx="51" cy="63" r="6" fill="${H}"/>`,
+    knight: `<path d="M38 102h48v-9h-6c0-14 6-24 5-38-1-19-14-33-32-35l-5 9c-10 5-17 13-19 24l9 6 12-6c2 7-7 15-11 27v13h-6z" fill="${H}"/><circle cx="56" cy="38" r="3" fill="${P}"/><path d="M32 102h60"/>`,
+    hourglass: `<path d="M30 14h60M30 106h60"/><path d="M36 14c0 26 22 32 22 46s-22 20-22 46h48c0-26-22-32-22-46s22-20 22-46z" fill="${P}"/><path d="M44 98c4-12 12-16 16-18 4 2 12 6 16 18z" fill="${H}"/><path d="M48 30h24c-2 8-8 12-12 14-4-2-10-6-12-14z" fill="${H}"/>`,
+    keyboard: `<rect x="10" y="34" width="100" height="54" rx="6" fill="${P}"/>${Array.from({length:24},(_,i)=>`<rect x="${18+(i%8)*11.4}" y="${42+Math.floor(i/8)*11}" width="8" height="8" rx="1.5"${i%5===0?` fill="${H}"`:''}/>`).join('')}<rect x="34" y="76" width="52" height="6" rx="2" fill="${H}"/>`,
+    bulb: `<path d="M60 14a30 30 0 0 0-18 54c4 4 6 8 6 14h24c0-6 2-10 6-14a30 30 0 0 0-18-54z" fill="${H}"/><path d="M48 86h24M50 94h20M54 102h12"/><path d="M52 66l8-14 8 14" stroke="${'#f4efe4'}"/>`,
+    briefcase: `<path d="M44 38v-8a6 6 0 0 1 6-6h20a6 6 0 0 1 6 6v8"/><rect x="14" y="38" width="92" height="62" rx="8" fill="${H}"/><path d="M14 62h92"/><rect x="52" y="56" width="16" height="12" rx="2" fill="${P}"/>`,
+    reel: `<circle cx="52" cy="54" r="38" fill="${H}"/>${[0,1,2,3,4].map(i=>`<circle cx="${(52+22*Math.cos(i*1.2566-1.57)).toFixed(1)}" cy="${(54+22*Math.sin(i*1.2566-1.57)).toFixed(1)}" r="8" fill="${P}"/>`).join('')}<circle cx="52" cy="54" r="5" fill="${P}"/><path d="M52 92h50v14H52" fill="${P}"/><path d="M60 96h4M72 96h4M84 96h4M96 96h4"/>`,
+    brain: `<path d="M58 22c-10-8-28-4-30 10-12 2-16 18-8 26-6 10 0 24 12 24 2 12 18 16 26 8z" fill="${H}"/><path d="M62 22c10-8 28-4 30 10 12 2 16 18 8 26 6 10 0 24-12 24-2 12-18 16-26 8z" fill="${P}"/><path d="M60 22v68M72 40c6 0 10 4 10 10M70 62c8 0 12 4 12 10M76 30c-2 4-2 8 2 10"/>`,
+    gamepad: `<path d="M30 44h60c14 0 22 30 18 46-2 8-12 10-18 2l-8-10H38l-8 10c-6 8-16 6-18-2-4-16 4-46 18-46z" fill="${P}"/><path d="M34 58v16M26 66h16" stroke-width="5"/><circle cx="80" cy="60" r="5" fill="${H}"/><circle cx="90" cy="70" r="5" fill="${H}"/><circle cx="70" cy="70" r="5" fill="${H}"/><circle cx="80" cy="80" r="5" fill="${H}"/>`,
+    palette: `<path d="M60 16c-26 0-46 18-46 42s18 44 40 44c8 0 10-6 6-12-4-6 0-12 8-12h12c14 0 26-8 26-24 0-22-20-38-46-38z" fill="${H}"/><circle cx="38" cy="50" r="7" fill="${P}"/><circle cx="56" cy="34" r="7" fill="${P}"/><circle cx="78" cy="38" r="7" fill="${P}"/><circle cx="34" cy="74" r="7" fill="${P}"/>`,
+    frame: `<rect x="10" y="24" width="100" height="68" rx="6" fill="${P}"/><circle cx="40" cy="52" r="12" fill="${H}"/><path d="M20 92c2-16 12-22 20-22s18 6 20 22z" fill="${H}"/><path d="M66 40h34M66 52h26" stroke-width="6"/><path d="M88 70l12 8-12 8z" fill="${H}"/>`,
+    note: `<path d="M44 86V30l50-12v56" stroke-width="5"/><path d="M44 42l50-12" stroke-width="7"/><ellipse cx="34" cy="88" rx="13" ry="10" fill="${H}"/><ellipse cx="84" cy="76" rx="13" ry="10" fill="${H}"/>`,
+    turntable: `<rect x="10" y="22" width="100" height="78" rx="8" fill="${P}"/><circle cx="52" cy="61" r="32" fill="${H}"/><circle cx="52" cy="61" r="10" fill="${P}"/><circle cx="52" cy="61" r="2"/><path d="M96 30v40l-20 16" stroke-width="4"/><circle cx="96" cy="30" r="5" fill="${H}"/><rect x="88" y="86" width="14" height="6" rx="2"/>`,
+    rocket: `<path d="M60 10c18 14 24 36 18 62H42c-6-26 0-48 18-62z" fill="${P}"/><circle cx="60" cy="44" r="9" fill="${H}"/><path d="M42 72l-14 14 4-24zM78 72l14 14-4-24z" fill="${H}"/><path d="M48 80c2 14 6 22 12 28 6-6 10-14 12-28" fill="${H}"/>`,
+    kanban: `<rect x="10" y="18" width="100" height="84" rx="6" fill="${P}"/><path d="M43 18v84M77 18v84M10 32h100"/><rect x="16" y="40" width="22" height="14" rx="2" fill="${H}"/><rect x="16" y="60" width="22" height="14" rx="2"/><rect x="49" y="40" width="22" height="14" rx="2" fill="${H}"/><rect x="83" y="40" width="22" height="14" rx="2"/><rect x="83" y="60" width="22" height="14" rx="2" fill="${H}"/><rect x="83" y="80" width="22" height="14" rx="2"/>`,
+    envelope: `<rect x="12" y="30" width="96" height="64" rx="6" fill="${H}"/><path d="M12 36l48 34 48-34" fill="${P}"/><path d="M12 94l36-30M108 94L72 64"/>`,
+    selfie: `<circle cx="60" cy="60" r="46" fill="${H}"/><circle cx="60" cy="60" r="36" fill="${P}"/><rect x="46" y="34" width="28" height="52" rx="6" fill="${P}"/><circle cx="60" cy="44" r="3" fill="currentColor"/><path d="M52 76h16"/>`,
+    seal: `<path d="${Array.from({length:24},(_,i)=>{const r=i%2?38:46,a=i*Math.PI/12;return (i?'L':'M')+(60+r*Math.cos(a)).toFixed(1)+' '+(56+r*Math.sin(a)).toFixed(1)}).join('')}Z" fill="${H}"/><circle cx="60" cy="56" r="28" fill="${P}"/><path d="M60 40l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z" fill="${H}"/><path d="M44 90l-6 22 12-6 6 10 4-24M76 90l6 22-12-6-6 10-4-24"/>`,
+    globe: `<circle cx="60" cy="60" r="44" fill="${P}"/><path d="M60 16c-16 14-16 74 0 88M60 16c16 14 16 74 0 88M16 60h88M24 36h72M24 84h72"/><path d="M60 16c16 14 16 74 0 88 30-4 44-24 44-44S90 20 60 16z" fill="${H}"/>`,
+    tie: `<path d="M46 14h28l-6 14H52z" fill="${H}"/><path d="M52 28h16l12 60-20 20-20-20z" fill="${H}"/><path d="M30 14l16 0M74 14l16 0"/><path d="M54 48l12-6M50 66l18-8M48 82l22-10" stroke="${'#f4efe4'}"/>`,
+    broadcast: `<circle cx="60" cy="50" r="8" fill="${H}"/><path d="M60 58l-18 48h36z" fill="${P}"/><path d="M50 82h20"/><path d="M42 32a26 26 0 0 0 0 36M78 32a26 26 0 0 1 0 36M30 20a42 42 0 0 0 0 60M90 20a42 42 0 0 1 0 60"/>`,
+    eye: `<path d="M8 60c16-26 36-38 52-38s36 12 52 38c-16 26-36 38-52 38S24 86 8 60z" fill="${P}"/><circle cx="60" cy="60" r="24" fill="${H}"/><circle cx="60" cy="60" r="10" fill="currentColor"/><circle cx="66" cy="54" r="4" fill="${P}"/>`,
+    abacus: `<rect x="14" y="14" width="92" height="92" rx="6" fill="none"/><path d="M14 40h92M14 64h92M14 88h92" stroke-width="2"/>${[[24,40],[36,40],[70,40],[24,64],[56,64],[68,64],[80,64],[40,88],[52,88],[92,88]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="6" ry="8" fill="${H}"/>`).join('')}`,
+    rubik: `<path d="M60 14l42 22v48L60 106 18 84V36z" fill="${P}"/><path d="M60 58l42-22v48L60 106z" fill="${H}"/><path d="M18 36l42 22 42-22M60 58v48"/><path d="M32 43l42-22M46 50l42-22M18 52l42 22M18 68l42 22M74 51v48M88 44v48M32 43v48M46 50v48"/>`,
+    sparkcode: `<path d="M22 22h76a7 7 0 0 1 7 7v44a7 7 0 0 1-7 7H56L38 96V80H22a7 7 0 0 1-7-7V29a7 7 0 0 1 7-7z" fill="${H}"/><rect x="28" y="34" width="64" height="32" rx="4" fill="${P}"/><path d="M48 42l-8 8 8 8M72 42l8 8-8 8M64 40l-8 20"/>`,
+    phone2: `<rect x="34" y="12" width="52" height="96" rx="10" fill="${P}"/>${[0,1,2,3,4,5,6,7,8].map(i=>`<rect x="${42+(i%3)*13}" y="${26+Math.floor(i/3)*14}" width="9" height="9" rx="2.5"${i%2?'':` fill="${H}"`}/>`).join('')}<rect x="42" y="72" width="36" height="20" rx="3" fill="${H}"/><path d="M54 100h12"/>`,
+    lens: `<circle cx="60" cy="60" r="40" fill="${P}"/>${[0,1,2,3,4,5].map(i=>`<path d="M60 60L${(60+40*Math.cos(i*Math.PI/3)).toFixed(1)} ${(60+40*Math.sin(i*Math.PI/3)).toFixed(1)}"/>`).join('')}<circle cx="60" cy="60" r="16" fill="${H}"/>`
+  };
+};
+const SKILL_ICON = {'Video Editing':'clapper','Photography':'camera','Graphic Design':'nib','Music Production':'headphones','Drawing':'pencil','3D Art in Blender':'cube','UI Design':'phone','Motion Graphics':'swirl','Guitar':'guitar','AI Automation':'gear','Prompt Engineering':'bubble','Python':'code','Web Development':'browser','Excel & Data Analysis':'chart','SQL':'db','No-Code Apps':'blocks','Cybersecurity Basics':'shield','AI Agents':'robot','Copywriting':'feather','Sales':'target','Freelancing':'briefcase','Personal Finance':'coins','E-commerce':'bag','Paid Ads':'megaphone','Growing on X':'plane','Negotiation':'scale','SEO':'magnifier','Public Speaking':'mic','Storytelling':'book','Clear Writing':'nib','Podcasting':'mic','Networking':'nodes','Leadership':'compass','YouTube':'play','Calisthenics':'dumbbell','Cooking':'pan','Chess':'knight','Productivity':'hourglass','Touch Typing':'keyboard','Memory Techniques':'bulb','Vibe Coding':'sparkcode','AI Video Production':'reel','Machine Learning Basics':'brain','Mobile App Development':'phone2','Game Development':'gamepad','AI Art Direction':'palette','Thumbnail Design':'frame','Songwriting':'note','DJing':'turntable','Startup Founding':'rocket','Product Management':'kanban','Email Marketing':'envelope','UGC Creation':'selfie','Brand Strategy':'seal','Learn Spanish':'globe','Job Interviews':'tie','Live Streaming':'broadcast','Speed Reading':'eye','Mental Math':'abacus',"Rubik's Cube":'rubik'};
+
+
+function cover(s){
+  const bg = col(s), ink = '#f3ead8', hid = 'h' + s.id + Math.random().toString(36).slice(2,6), gid = 'g' + hid;
+  const icon = (ICON(`url(#${hid})`, bg)[SKILL_ICON[s.n] || 'lens']);
+  const words = s.n.split(' '); let l1 = s.n, l2 = '';
+  if(s.n.length > 13 && words.length > 1){ const h = Math.ceil(words.length/2); l1 = words.slice(0,h).join(' '); l2 = words.slice(h).join(' '); }
+  const fs = Math.min(31, Math.floor(262 / (Math.max(l1.length, l2.length) * .58)));
+  return `<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(s.n)} record cover">
+  <defs><pattern id="${hid}" width="4.5" height="4.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4.5" height="4.5" fill="${bg}"/><line x1="0" y1="0" x2="0" y2="4.5" stroke="${ink}" stroke-width="1.3"/></pattern>
+  <radialGradient id="${gid}" cx="50%" cy="34%" r="70%"><stop offset="0" stop-color="#ffffff" stop-opacity=".16"/><stop offset=".6" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient></defs>
+  <rect width="300" height="300" fill="${bg}"/><rect width="300" height="300" fill="url(#${gid})"/>
+  <text x="20" y="32" font-family="'JetBrains Mono',monospace" font-size="10.5" font-weight="500" fill="${ink}" opacity=".7">VOL. ${String(s.id).padStart(2,'0')}</text>
+  <g transform="translate(84 34) scale(1.1)" fill="none" stroke="${ink}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" color="${ink}">${icon}</g>
+  <text x="20" y="${l2 ? 236 : 256}" font-family="Manrope,Inter,sans-serif" font-weight="800" font-size="${fs}" fill="#ffffff" letter-spacing="-.6">${esc(l1)}</text>
+  ${l2 ? `<text x="20" y="${236 + fs * 1.05}" font-family="Manrope,Inter,sans-serif" font-weight="800" font-size="${fs}" fill="#ffffff" letter-spacing="-.6">${esc(l2)}</text>` : ''}
+  <text x="20" y="284" font-family="Inter,sans-serif" font-size="10" font-weight="600" fill="${ink}" opacity=".7">12 WEEKS · 90 DAYS</text>
+  </svg>`;
+}
+function rec(s, tag, badge){
+  const b = !badge ? '' : isOpen(s) ? `<span class="badge open">▶ OPEN</span>` : `<span class="badge">FREE · $0</span>`;
+  return `<${tag} class="rec" ${tag==='button'?`data-open="${s.id}" aria-label="Open ${esc(s.n)}"`:''} style="--lab:${col(s)}"><span class="vin"><i></i></span>${cover(s)}${b}</${tag}>`;
+}
+
+function catsHTML(){
+  const n = c => c==='All' ? S.length : c==='Open' ? S.filter(isOpen).length : c==='My records' ? mine.size : S.filter(s=>s.c===c).length;
+  $('cats').innerHTML = ['All','Open', ...CATS, 'My records'].map(c=>`<button class="${c==='Open'?'open':''}" data-cat="${esc(c)}" aria-pressed="${st.cat===c}">${c==='Open'?'▶ Open now':esc(c)}<small>${n(c)}</small></button>`).join('') +
+    `<select id="sort" aria-label="Sort"><option value="featured">Featured</option><option value="az">A to Z</option><option value="progress">My progress</option></select>`;
+  $('sort').value = st.sort; $('mycount').textContent = mine.size;
+}
+function list(){
+  const q = st.q.trim().toLowerCase();
+  let L = S.filter(s => (st.cat==='All' || (st.cat==='Open' ? isOpen(s) : st.cat==='My records' ? mine.has(s.id) : s.c===st.cat)) && (!q || (s.n+' '+s.c+' '+s.p+' '+s.tools+' '+s.w.map(w=>w.t+' '+w.x).join(' ')).toLowerCase().includes(q)));
+  if(st.sort==='az') L = [...L].sort((a,b)=>a.n.localeCompare(b.n));
+  if(st.sort==='progress') L = [...L].sort((a,b)=>pct(b.id)-pct(a.id));
+  return L;
+}
+function render(){
+  catsHTML();
+  const L = list();
+  $('ubar').hidden = unlocked; $('ucount').textContent = `${S.filter(isOpen).length} of ${S.length} records open`;
+  $('grid').innerHTML = L.length ? L.map(s=>`<div class="card"><div class="tilt">${rec(s,'button',true)}</div><h3>${esc(s.n)}</h3><p>${esc(s.p)}</p>${pct(s.id)?`<div class="bar"><i style="width:${pct(s.id)}%"></i></div>`:''}</div>`).join('')
+    : `<p class="empty">${st.cat==='My records'?'Open a record and tick a week to add it here.':'Nothing found. Try another word.'}</p>`;
+}
+// tilt on hover
+let tiltRAF = 0;
+document.addEventListener('pointermove', e => {
+  const t = e.target.closest('.card .tilt'); if(!t || tiltRAF) return;
+  tiltRAF = requestAnimationFrame(() => { tiltRAF = 0; });
+  const r = t.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+  t.style.setProperty('--ry', (x * 10).toFixed(2) + 'deg'); t.style.setProperty('--rx', (-y * 10).toFixed(2) + 'deg');
+});
+
+// hero
+let FEAT = [], hi = 0, hrot;
+function hero(i){
+  hi = i; const s = FEAT[i];
+  $('hcard').style.setProperty('--c', col(s));
+  $('htag').textContent = 'Vol. ' + String(s.id).padStart(2,'0');
+  $('hsub').textContent = `${s.c} · 12 weeks · 1 final project`;
+  $('ht').textContent = s.n; $('hd').textContent = s.p + '. Week 1: ' + s.w[0].t + ' — ' + s.w[0].x.charAt(0).toLowerCase() + s.w[0].x.slice(1) + '.';
+  $('hworks').innerHTML = '<small>WORKS WITH</small>' + s.tools.split(/,\s*/).slice(0,4).map((t,k)=>`<span class="chip"><i style="background:${DOT[k%DOT.length]}"></i>${esc(t)}</span>`).join('') + '<span class="chip free">$0 · FREE</span>';
+  $('hrec').innerHTML = rec(s,'div',false);
+  $('thumbs').innerHTML = FEAT.map((f,k)=>`<button data-h="${k}" aria-current="${k===i}" aria-label="${esc(f.n)}">${cover(f)}</button>`).join('');
+}
+let heroVis = true;
+new IntersectionObserver(es => { heroVis = es[0].isIntersecting; $('hcard').classList.toggle('off', !heroVis); }).observe($('hcard'));
+function heroAuto(){ clearInterval(hrot); hrot = setInterval(()=>{ if(heroVis && !document.hidden) hero((hi+1)%FEAT.length); }, 7000); }
+
+let cur;
+function openAlb(s){
+  if(!isOpen(s)) return gate();
+  cur = s;
+  $('al').style.setProperty('--lab', col(s));
+  $('acover').innerHTML = rec(s,'div',false);
+  $('avol').textContent = `Vol. ${String(s.id).padStart(2,'0')} · ${s.c}`;
+  $('at').textContent = s.n; $('ap').textContent = s.p; $('atools').textContent = 'Tools: ' + s.tools;
+  drawTracks(); $('alb').showModal();
+}
+function drawTracks(){
+  const d = new Set(done(cur.id));
+  const row = (w,i) => `<label class="tr ${d.has(i)?'done':''}"><input type="checkbox" data-t="${i}" ${d.has(i)?'checked':''}><em>${i<6?'A':'B'}${(i%6)+1}</em><div><b>Week ${i+1} · ${esc(w.t)}</b><span>${esc(w.x)}</span></div></label>`;
+  $('sa').innerHTML = cur.w.slice(0,6).map((w,i)=>row(w,i)).join('');
+  $('sb').innerHTML = cur.w.slice(6).map((w,i)=>row(w,i+6)).join('');
+  $('bonus').innerHTML = `<input type="checkbox" data-t="12" ${d.has(12)?'checked':''}><div><b>Bonus track · Final project</b><span>${esc(cur.f)}</span></div>`;
+  const p = pct(cur.id); $('apct').textContent = p + '%'; $('abar').style.width = p + '%'; $('acnt').textContent = `${d.size}/13`;
+}
+$('alb').addEventListener('change', e => {
+  const t = e.target.dataset.t; if(t===undefined) return;
+  const d = new Set(done(cur.id)); e.target.checked ? d.add(+t) : d.delete(+t);
+  store.set('fsa-p-'+cur.id, [...d]); mine.add(cur.id); store.set('fsa-mine', [...mine]);
+  drawTracks(); if(d.size===13) toast('Record complete. Post your final project!');
+});
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('button,a'); if(!t) return; const d = t.dataset;
+  if(d.cat){ st.cat=d.cat; render(); }
+  else if(d.open){ openAlb(byId(d.open)); }
+  else if(d.h!==undefined){ hero(+d.h); heroAuto(); }
+  else if(t.id==='hstart'){ openAlb(FEAT[hi]); }
+  else if(t.id==='hsave'){ mine.add(FEAT[hi].id); store.set('fsa-mine',[...mine]); toast('Added to My records'); render(); }
+  else if(t.id==='mybtn'){ st.cat='My records'; render(); document.querySelector('main').scrollIntoView({behavior:'smooth'}); }
+  else if(t.id==='ax'){ $('alb').close(); render(); }
+  else if(t.id==='acopy'){ const txt = `${cur.n} — 12-week plan (Free Skill Academy 2027)\n\n` + cur.w.map((w,i)=>`Week ${i+1}: ${w.t} — ${w.x}`).join('\n') + `\n\nFinal project: ${cur.f}`; navigator.clipboard.writeText(txt).then(()=>toast('Plan copied'),()=>toast('Copy blocked: select and copy manually')); }
+  else if(t.id==='aid'){ $('alb').close(); openId(cur.id); }
+  else if(t.id==='idbtn'){ openId(); }
+  else if(t.id==='idx'){ $('idd').close(); }
+  else if(t.id==='unl'){ gate(); }
+});
+for(const id of ['alb','idd','gate']) $(id).addEventListener('click', e => { if(e.target===$(id)) $(id).close(); });
+document.addEventListener('change', e => { if(e.target.id==='sort'){ st.sort=e.target.value; render(); } });
+let qt; $('q').addEventListener('input', e => { clearTimeout(qt); qt=setTimeout(()=>{ st.q=e.target.value; if(st.q) st.cat='All'; render(); if(st.q) document.querySelector('main').scrollIntoView({behavior:'smooth'}); },180); });
+
+// student ID card
+function openId(major){
+  $('idmajor').innerHTML = S.map(s=>`<option value="${s.id}">${esc(s.n)}</option>`).join('');
+  const saved = store.get('fsa-id', {});
+  $('idname').value = saved.name || '';
+  $('idmajor').value = major || saved.major || S[0].id;
+  $('idnote').textContent = '';
+  drawId(); $('idd').showModal();
+}
+function idNo(name, major){ let h = 7; for(const c of name+major) h = (h*31 + c.charCodeAt(0)) % 1000000; return '2027-' + String(h).padStart(6,'0'); }
+function drawId(){
+  const c = $('cv'), x = c.getContext('2d'), W = 1200, H = 740;
+  const name = ($('idname').value.trim() || 'Your Name'), s = byId($('idmajor').value) || S[0], cc = col(s);
+  store.set('fsa-id', {name:$('idname').value.trim(), major:s.id});
+  x.clearRect(0,0,W,H);
+  x.save(); x.beginPath(); x.roundRect(0,0,W,H,34); x.clip();
+  x.fillStyle = '#141417'; x.fillRect(0,0,W,H);
+  const g = x.createRadialGradient(930,380,20,930,380,620); g.addColorStop(0, cc); g.addColorStop(1, 'rgba(20,20,23,0)'); x.fillStyle = g; x.fillRect(0,0,W,H);
+  x.restore();
+  x.strokeStyle = 'rgba(255,255,255,.1)'; x.lineWidth = 2; x.beginPath(); x.roundRect(1,1,W-2,H-2,34); x.stroke();
+  const gl = x.createLinearGradient(0,0,0,40); gl.addColorStop(0,'#f5c451'); gl.addColorStop(1,'#e9ad2b');
+  x.fillStyle = gl; x.beginPath(); x.roundRect(56,54,46,46,12); x.fill();
+  x.fillStyle = '#1a1408'; x.beginPath(); x.arc(79,77,12,0,Math.PI*2); x.fill(); x.fillStyle = '#f5c451'; x.beginPath(); x.arc(79,77,3,0,Math.PI*2); x.fill();
+  x.fillStyle = '#f3f2ee'; x.font = '800 32px Manrope, sans-serif'; x.fillText('Free Skill Academy', 118, 88);
+  x.fillStyle = '#f5c451'; x.font = '600 20px "JetBrains Mono", monospace'; x.textAlign = 'right'; x.fillText('STUDENT ID · CLASS OF 2027', W-56, 86); x.textAlign = 'left';
+  const lab = (t, X, Y) => { x.fillStyle = '#8a8a92'; x.font = '600 18px "JetBrains Mono", monospace'; x.fillText(t, X, Y); };
+  lab('NAME', 56, 200);
+  x.fillStyle = '#ffffff'; x.font = '800 80px Manrope, sans-serif'; wrap(x, name, 54, 286, 560, 84);
+  lab('MAJOR', 56, 430); x.fillStyle = '#ffffff'; x.font = '700 40px Manrope, sans-serif'; x.fillText(s.n, 56, 478);
+  lab('STUDENT NO.', 56, 556); lab('PROGRAM', 360, 556);
+  x.fillStyle = '#f3f2ee'; x.font = '500 28px "JetBrains Mono", monospace'; x.fillText(idNo(name, s.id), 56, 596);
+  x.font = '700 28px Manrope, sans-serif'; x.fillText('12 weeks · $0', 360, 596);
+  const cx = 960, cy = 400, R = 180;
+  for(let i=0;i<52;i++){ x.beginPath(); x.arc(cx,cy,R-i*2.2,0,Math.PI*2); x.fillStyle = i%2?'#0a0a0b':'#1a1a1c'; x.fill(); }
+  x.beginPath(); x.arc(cx,cy,R*.33,0,Math.PI*2); x.fillStyle = cc; x.fill();
+  x.fillStyle = '#f3ead8'; x.font = '800 22px Manrope, sans-serif'; x.textAlign = 'center'; x.fillText('VOL. ' + String(s.id).padStart(2,'0'), cx, cy + 8); x.textAlign = 'left';
+  let bx = 56; for(let i=0;i<70;i++){ const w = 2 + ((i*7 + name.length*3) % 4); x.fillStyle = '#f3f2ee'; x.fillRect(bx, 636, w, 50); bx += w + 3; if(bx > 440) break; }
+  x.fillStyle = '#8a8a92'; x.font = '600 19px "JetBrains Mono", monospace'; x.textAlign = 'right'; x.fillText('x.com/' + HANDLE, W-56, 684); x.textAlign = 'left';
+}
+function wrap(x, t, X, Y, maxW, lh){ const ws = t.split(' '); let line = '', y = Y, n = 0; for(const w of ws){ const test = line ? line + ' ' + w : w; if(x.measureText(test).width > maxW && line){ x.fillText(line, X, y); line = w; y += lh; if(++n > 1) return; } else line = test; } x.fillText(line, X, y); }
+$('idname').addEventListener('input', drawId); $('idmajor').addEventListener('change', drawId);
+$('iddl').addEventListener('click', () => {
+  $('cv').toBlob(b => { try{ const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'student-id-2027.png'; document.body.appendChild(a); a.click(); a.remove(); $('idnote').textContent = 'If nothing downloaded, use Copy image or take a screenshot.'; }catch(e){ $('idnote').textContent = 'Download is blocked here. Use Copy image or take a screenshot.'; } });
+});
+$('idcp').addEventListener('click', () => {
+  $('cv').toBlob(async b => { try{ await navigator.clipboard.write([new ClipboardItem({'image/png': b})]); toast('Student ID copied. Paste it into your post!'); }catch(e){ $('idnote').textContent = 'Copy is blocked here. Download it or take a screenshot.'; } });
+});
+
+// unlock gate
+const POST_ID = (POST_URL.match(/status\/(\d+)/)||[])[1];
+const LINK_RE = /^https?:\/\/(www\.|mobile\.)?(x|twitter)\.com\/[A-Za-z0-9_]{1,15}\/status\/(\d+)/i;
+let followed = false;
+const step = n => { $('g1').hidden = n!==1; $('g2').hidden = n!==2; };
+function gate(){ if(unlocked) return; step(1); $('gerr').textContent=''; $('gate').showModal(); }
+$('gpost').href = POST_URL || 'https://x.com/'+HANDLE;
+$('gfollow').href = 'https://x.com/intent/follow?screen_name='+HANDLE;
+for(const id of ['by','by2','sp1','sp2']) $(id).href = 'https://x.com/'+HANDLE;
+$('gx').addEventListener('click', () => $('gate').close());
+$('gpaste').addEventListener('click', async () => { try{ $('glink').value=(await navigator.clipboard.readText()).trim(); $('gerr').textContent=''; }catch(e){ $('glink').focus(); $('gerr').textContent='Paste the link with Ctrl+V (or long-press on phone).'; } });
+$('gnext').addEventListener('click', () => {
+  const m = $('glink').value.trim().match(LINK_RE);
+  if(!m) return $('gerr').textContent = 'That does not look like a link to a post on X.';
+  if(POST_ID && m[3] !== POST_ID) return $('gerr').textContent = 'That is a different post. Copy the link of the academy post.';
+  $('gerr').textContent=''; step(2);
+});
+$('glink').addEventListener('keydown', e => { if(e.key==='Enter') $('gnext').click(); });
+$('gfollow').addEventListener('click', () => { followed = true; setTimeout(()=>{ $('gopen').disabled=false; }, 1500); });
+$('gback').addEventListener('click', () => step(1));
+$('gopen').addEventListener('click', () => { if(!followed) return; unlocked=true; store.set('fsa-unlocked', true); $('gate').close(); render(); toast('Welcome to the Class of 2027!'); });
+
+fetch('skills.json').then(r=>r.json()).then(d=>{
+  S = d;
+  CATS.forEach(c => { const f = S.find(s=>s.c===c); if(f) FREE.add(f.id); });
+  FEAT = ['Vibe Coding','AI Video Production','Startup Founding','UGC Creation'].map(n=>S.find(s=>s.n===n)).filter(Boolean);
+  FEAT.forEach(s => FREE.add(s.id));
+  $('n1').textContent = S.length; $('n2').textContent = S.length*12; $('gall').textContent = S.length;
+  hero(0); heroAuto(); render();
+  document.fonts.ready.then(()=>{ hero(hi); render(); });
+}).catch(()=>{ $('grid').innerHTML='<p class="empty">Could not load the shelf. Refresh the page.</p>'; });
+}
+</script>
+</body>
+</html>
